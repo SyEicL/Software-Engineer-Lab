@@ -22,3 +22,15 @@ jobs:
         run: cmake --build build --parallel
       - name: Run unit, integration and regression tests
         run: ctest --test-dir build --output-on-failure
+  build-and-test-windows:
+    name: Build and test (Windows)
+    runs-on: windows-2022
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -S Code/code -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build executables and tests
+        run: cmake --build build --config Release --parallel
+      - name: Run all Windows tests
+        run: ctest --test-dir build -C Release --output-on-failure
