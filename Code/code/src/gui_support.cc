@@ -168,10 +168,10 @@ std::wstring SellerState(SellerStatus status) {
 }
 std::wstring LocalTime(std::int64_t timestamp) {
   const std::time_t time = static_cast<std::time_t>(timestamp);
-  const auto* local = std::localtime(&time);
-  if (!local) return L"时间不可用";
+  std::tm local{};
+  if (localtime_s(&local, &time) != 0) return L"时间不可用";
   std::wostringstream out;
-  out << std::put_time(local, L"%Y-%m-%d %H:%M:%S");
+  out << std::put_time(&local, L"%Y-%m-%d %H:%M:%S");
   return out.str();
 }
 int Scale(int value) {

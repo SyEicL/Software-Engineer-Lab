@@ -1,11 +1,11 @@
 #include <cstdio>
-#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
 #include <string>
 
 #include "market/service.h"
+#include "test_paths.h"
 
 namespace {
 int checks = 0;
@@ -121,8 +121,7 @@ void Run() {
   app.DeleteProduct(seller, product);
   Check(app.Cart(buyer).front().status == market::ProductStatus::kDeleted,
         "Deleted products remain removable");
-  const char* temp = std::getenv("TEMP");
-  const std::string path = std::string(temp ? temp : "/tmp") +
+  const std::string path = market::testing::TempDirectory() +
                            "/market-collections-" + market::RandomToken() +
                            ".db";
   {

@@ -1,11 +1,11 @@
 #include <cstdio>
-#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <iterator>
 #include <string>
 
 #include "market/service.h"
+#include "test_paths.h"
 
 namespace {
 int checks = 0;
@@ -34,8 +34,7 @@ class MemoryRepository : public market::IRepository {
   }
 };
 std::string TempPath() {
-  const auto temp = std::getenv("TEMP");
-  return std::string(temp ? temp : "/tmp") + "/market-test-" +
+  return market::testing::TempDirectory() + "/market-test-" +
          market::RandomToken() + ".db";
 }
 void BusinessTests() {
