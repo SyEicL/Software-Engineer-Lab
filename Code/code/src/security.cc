@@ -34,8 +34,9 @@ std::string Hex(const std::array<unsigned char, N>& data) {
 std::string RandomToken() {
   std::array<unsigned char, 16> data{};
 #ifdef _WIN32
-  const auto status = BCryptGenRandom(nullptr, data.data(), data.size(),
-                                      BCRYPT_USE_SYSTEM_PREFERRED_RNG);
+  const auto status = BCryptGenRandom(
+      nullptr, data.data(), static_cast<ULONG>(data.size()),
+      BCRYPT_USE_SYSTEM_PREFERRED_RNG);
   Require(status >= 0, ErrorCode::kStorage, "Secure random generator failed");
 #else
   Require(RAND_bytes(data.data(), data.size()) == 1, ErrorCode::kStorage,
