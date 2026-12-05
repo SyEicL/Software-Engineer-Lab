@@ -25,6 +25,10 @@ if(WIN32)
   enable_language(RC)
   add_executable(market_gui WIN32 src/gui_main.cc src/gui.cc
     src/gui_support.cc resources/market_gui.rc)
+  if(MSVC)
+    # market_gui.rc already embeds the application's manifest.
+    target_link_options(market_gui PRIVATE /MANIFEST:NO)
+  endif()
   target_compile_definitions(market_gui PRIVATE UNICODE _UNICODE NOMINMAX
     _WIN32_WINNT=0x0601 WINVER=0x0601)
   target_link_libraries(market_gui PRIVATE market comctl32 gdi32 user32 shell32)
