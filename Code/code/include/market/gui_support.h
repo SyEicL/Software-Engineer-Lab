@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-#include "market/domain.h"
+#include "market/amount.h"
 
 namespace market {
 namespace desktop {
@@ -15,7 +15,6 @@ std::wstring Wide(const std::string& value);
 std::string Utf8(const std::wstring& value);
 std::wstring WindowText(HWND window);
 std::wstring Amount(Money value);
-Money ParseAmount(const std::wstring& value);
 std::wstring ErrorText(const std::exception& error);
 std::wstring ProductState(ProductStatus status);
 std::wstring ReservationState(ReservationStatus status);

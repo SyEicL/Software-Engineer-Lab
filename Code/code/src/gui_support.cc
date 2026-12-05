@@ -98,33 +98,6 @@ std::wstring Amount(Money value) {
       << value % 100;
   return out.str();
 }
-Money ParseAmount(const std::wstring& value) {
-  Require(!value.empty() && value.size() <= 12, ErrorCode::kValidation,
-          "Invalid price");
-  Money whole = 0, fraction = 0;
-  int decimals = -1;
-  bool digit = false;
-  for (wchar_t c : value) {
-    if (c == L'.' && decimals == -1 && digit) {
-      decimals = 0;
-      continue;
-    }
-    Require(c >= L'0' && c <= L'9', ErrorCode::kValidation, "Invalid price");
-    digit = true;
-    if (decimals == -1) {
-      whole = whole * 10 + c - L'0';
-      Require(whole <= 1000000, ErrorCode::kValidation, "Invalid price");
-    } else {
-      Require(decimals < 2, ErrorCode::kValidation, "Invalid price");
-      fraction = fraction * 10 + c - L'0';
-      ++decimals;
-    }
-  }
-  if (decimals == 1) fraction *= 10;
-  const Money result = whole * 100 + fraction;
-  Require(result <= 100000000, ErrorCode::kValidation, "Invalid price");
-  return result;
-}
 std::wstring ErrorText(const std::exception& error) {
   static const std::map<std::string, std::wstring> messages = {
       {"Invalid credentials", L"手机号或密码不正确，请重新输入。"},

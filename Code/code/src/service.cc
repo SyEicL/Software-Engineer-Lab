@@ -247,7 +247,11 @@ void Marketplace::Freeze(const std::string& session, Id id, bool frozen) {
     }
     for (auto& o : s.orders) {
       if (o.seller_id != id) continue;
-      o.settlement_held = frozen || o.status == OrderStatus::kRefundRequested;
+      const bool has_funds = o.status != OrderStatus::kUnpaid &&
+                             o.status != OrderStatus::kClosed &&
+                             o.status != OrderStatus::kRefunded;
+      o.settlement_held =
+          has_funds && (frozen || o.status == OrderStatus::kRefundRequested);
       if (frozen && o.status == OrderStatus::kPaid) {
         Log(&s, actor.id, "buyer_notice", "order=" + std::to_string(o.id));
       }
@@ -344,7 +348,8 @@ void Marketplace::DeleteProduct(const std::string& session, Id id) {
     auto& p = Find(s.products, id);
     Require(p.seller_id == actor.id, ErrorCode::kForbidden, "Not your product");
     Require(!p.hold_id && p.status != ProductStatus::kPublished &&
-                p.status != ProductStatus::kPending,
+                p.status != ProductStatus::kPending &&
+                p.status != ProductStatus::kDeleted,
             ErrorCode::kConflict, "Take down the unoccupied product first");
     p.status = ProductStatus::kDeleted;
     ++p.version;

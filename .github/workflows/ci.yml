@@ -1,0 +1,24 @@
+name: Marketplace C++ CI
+
+# Run tests for pushes on every branch and for pull requests.
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: Build and test (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install OpenSSL headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev
+      - name: Configure CMake
+        run: cmake -S Code/code -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build executables and tests
+        run: cmake --build build --parallel
+      - name: Run unit, integration and regression tests
+        run: ctest --test-dir build --output-on-failure
